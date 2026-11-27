@@ -31,7 +31,6 @@ body {
   padding: 30px 20px;
 }
 
-/* Effet de fond fluide et sombre */
 .waves {
   position: absolute;
   inset: -50%;
@@ -74,7 +73,6 @@ body {
   z-index: 2;
 }
 
-/* Logo et sous-titre */
 .logo {
   font-size: clamp(45px, 10vw, 100px);
   font-weight: 900;
@@ -108,7 +106,6 @@ body {
   font-size: 16px;
 }
 
-/* Bouton principal */
 .btn {
   display: inline-block;
   padding: 17px 35px;
@@ -132,7 +129,6 @@ body {
   box-shadow: 0 0 25px rgba(255,255,255,0.4);
 }
 
-/* Sections */
 section {
   padding: 90px 20px;
   text-align: center;
@@ -152,7 +148,6 @@ section {
   font-size: 16px;
 }
 
-/* Grille de fonctionnalités */
 .features {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -191,7 +186,156 @@ section {
   background: #07080a;
 }
 
-/* Image de fond */
+/* Dossier Reddit style */
+.reddit-post {
+  background: #0e1015;
+  border: 1px solid #222530;
+  border-radius: 15px;
+  padding: 30px;
+  text-align: left;
+  margin-top: 30px;
+}
+
+.reddit-post h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.reddit-post .meta {
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #222530;
+  padding-bottom: 15px;
+}
+
+.reddit-post p {
+  color: #bbb;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.reddit-post ul {
+  color: #bbb;
+  margin-left: 20px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+/* Système de notation et commentaires */
+.review-section {
+  background: #0e1015;
+  border: 1px solid #222530;
+  border-radius: 15px;
+  padding: 30px;
+  text-align: left;
+  margin-top: 30px;
+}
+
+.review-section h3 {
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+.stars {
+  font-size: 30px;
+  cursor: pointer;
+  color: #444;
+  user-select: none;
+}
+
+.stars span {
+  transition: color 0.2s;
+}
+
+.stars span.active,
+.stars span:hover,
+.stars span:hover ~ span {
+  color: #ffb400;
+}
+
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.review-form input,
+.review-form textarea {
+  background: #050507;
+  border: 1px solid #333;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.review-form input:focus,
+.review-form textarea:focus {
+  outline: none;
+  border-color: #aaa;
+}
+
+.review-form button {
+  align-self: flex-start;
+  padding: 12px 25px;
+  background: #d3d5da;
+  color: black;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.review-form button:hover {
+  background: white;
+}
+
+.comments-list {
+  margin-top: 30px;
+  border-top: 1px solid #222530;
+  padding-top: 20px;
+}
+
+.comment {
+  background: #13151a;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  border-left: 3px solid #555;
+}
+
+.comment .author {
+  font-weight: bold;
+  color: #fff;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.comment .comment-stars {
+  color: #ffb400;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.comment .body {
+  color: #bbb;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  color: #666;
+  font-size: 13px;
+  border-top: 1px solid #111;
+}
+
 .nexus-image-container {
   margin-top: 50px;
   width: 100%;
@@ -204,14 +348,6 @@ section {
   border-radius: 15px;
   border: 1px solid #222;
   box-shadow: 0 0 30px rgba(255,255,255,0.05);
-}
-
-footer {
-  padding: 30px;
-  text-align: center;
-  color: #666;
-  font-size: 13px;
-  border-top: 1px solid #111;
 }
 </style>
 </head>
@@ -228,75 +364,82 @@ footer {
     <h2>WELCOME TO THE NEXT LEVEL</h2>
     <p>Discover the Nexus universe.</p>
 
-    <!-- Le bouton principal lance directement le script -->
     <a href="javascript:void(0);" onclick="loadCheat()" class="btn">EXPLORE NEXUS</a>
   </div>
 </div>
 
 <section id="explore">
-
   <h2 class="section-title">NEXUS FEATURES</h2>
-  <p class="description">
-    Discover the different sections of Nexus Hub.
-  </p>
+  <p class="description">Discover the different sections of Nexus Hub.</p>
 
   <div class="features">
-    <div class="feature">
-      <h3>COMBAT</h3>
-      <p>Combat category and project information.</p>
+    <div class="feature"><h3>COMBAT</h3><p>Combat category and project information.</p></div>
+    <div class="feature"><h3>VISUALS</h3><p>Visual features and customization.</p></div>
+    <div class="feature"><h3>SHADERS</h3><p>Visual effects and graphical options.</p></div>
+    <div class="feature"><h3>MOVEMENT</h3><p>Movement category and available features.</p></div>
+    <div class="feature"><h3>PLAYER UTILITIES</h3><p>Player tools and utility information.</p></div>
+    <div class="feature"><h3>TROLL</h3><p>Entertainment and fun features.</p></div>
+    <div class="feature"><h3>PERFORMANCE</h3><p>Performance and optimization information.</p></div>
+  </div>
+</section>
+
+<section id="project">
+  <h2 class="section-title">NEXUS PROJECT — DOSSIER</h2>
+  <p class="description">Présentation complète et avis de la communauté.</p>
+
+  <div class="reddit-post">
+    <h3>NEXUS HUB — Universal Script</h3>
+    <div class="meta">Posté par u/NexusDev • Script Universal • Basé sur les sources publiques</div>
+    
+    <p><strong>NEXUS HUB</strong> est un script universel pour Roblox. La version actuelle est exécutable sur la plupart des exécuteurs et a été corrigée pour inclure les fonctionnalités suivantes :</p>
+    
+    <ul>
+      <li><strong>Fling Speed :</strong> Ajustement de la vitesse de projection des personnages.</li>
+      <li><strong>Touch Filling :</strong> Remplissage / interaction tactile améliorée.</li>
+      <li><strong>Xray :</strong> Vision à travers les murs et les objets.</li>
+    </ul>
+
+    <p><strong>Note :</strong> Le lien Pastebin original (`cewye23F`) semble inactif. Si tu as une version mise à jour, remplace l'URL ci-dessous.</p>
+
+    <div style="background:#000; padding:15px; border-radius:8px; font-family:monospace; color:#0f0; margin-bottom:20px; border:1px solid #333; word-break: break-all;">
+      loadstring(game:HttpGet("https://pastebin.com/raw/cewye23F"))()
     </div>
-    <div class="feature">
-      <h3>VISUALS</h3>
-      <p>Visual features and customization.</p>
+
+    <button class="btn" onclick="loadCheat()" style="margin-top:0;">COPIER LE SCRIPT</button>
+  </div>
+
+  <div class="review-section">
+    <h3>Laisser un avis</h3>
+    
+    <div class="stars" id="star-rating">
+      <span data-value="1">★</span>
+      <span data-value="2">★</span>
+      <span data-value="3">★</span>
+      <span data-value="4">★</span>
+      <span data-value="5">★</span>
     </div>
-    <div class="feature">
-      <h3>SHADERS</h3>
-      <p>Visual effects and graphical options.</p>
+    
+    <div class="review-form">
+      <input type="text" id="review-name" placeholder="Ton pseudo (ex: u/NexusUser)">
+      <textarea id="review-text" rows="4" placeholder="Ton avis sur Nexus Hub..."></textarea>
+      <button onclick="submitReview()">Publier l'avis</button>
     </div>
-    <div class="feature">
-      <h3>MOVEMENT</h3>
-      <p>Movement category and available features.</p>
+
+    <div class="comments-list" id="comments-list">
+      <!-- Les avis s'afficheront ici -->
     </div>
-    <div class="feature">
-      <h3>PLAYER UTILITIES</h3>
-      <p>Player tools and utility information.</p>
-    </div>
-    <div class="feature">
-      <h3>TROLL</h3>
-      <p>Entertainment and fun features.</p>
-    </div>
-    <div class="feature">
-      <h3>PERFORMANCE</h3>
-      <p>Performance and optimization information.</p>
-    </div>
+  </div>
+
+  <!-- Image en bas (remplace "nexus-bg.png" par le chemin de ton image) -->
+  <div class="nexus-image-container">
+    <img src="nexus-bg.png" alt="Nexus Hub Background">
   </div>
 </section>
 
 <section class="community">
   <h2 class="section-title">JOIN THE COMMUNITY</h2>
-  <p class="description">
-    Join the official NEXUS HUB Discord community.
-  </p>
+  <p class="description">Join the official NEXUS HUB Discord community.</p>
   <a class="btn" href="https://discord.gg/aXnP64jTT7" target="_blank">JOIN DISCORD</a>
-</section>
-
-<section id="project">
-  <h2 class="section-title">NEXUS PROJECT</h2>
-  <p class="description">
-    Welcome to the official Nexus Hub project page.
-  </p>
-
-  <!-- Bouton qui lance le cheat -->
-  <button class="btn" onclick="loadCheat()">
-    LOAD CHEAT SCRIPT
-  </button>
-
-  <p id="message" style="margin-top:20px;color:#aaa"></p>
-
-  <!-- Image en bas (remplace "ton-image.png" par le chemin de ton image) -->
-  <div class="nexus-image-container">
-    <img src="ton-image.png" alt="Nexus Hub Background">
-  </div>
 </section>
 
 <footer>
@@ -304,24 +447,112 @@ footer {
 </footer>
 
 <script>
+// --- GESTION DU SCRIPT ---
 function loadCheat() {
   const scriptUrl = "https://pastebin.com/raw/cewye23F";
-  
-  // Affichage du message de chargement
-  document.getElementById("message").textContent = "Chargement du script...";
-  
-  // Construction de la commande loadstring
   const command = `loadstring(game:HttpGet("${scriptUrl}"))()`;
   
-  // Tentative d'exécution (ne fonctionnera que si le navigateur supporte l'injection de code dans le jeu, 
-  // ce qui est impossible depuis un navigateur web standard. 
-  // Cela servira uniquement à afficher la commande pour que l'utilisateur la copie.)
   navigator.clipboard.writeText(command).then(() => {
-    document.getElementById("message").innerHTML = 
-      "Commande copiée dans le presse-papiers !<br><br>" +
-      "<code style='background:#222;padding:10px;border-radius:5px;display:inline-block;'>" + command + "</code>";
+    alert("Commande copiée ! Colle-la dans ton exécuteur.");
   }).catch(() => {
-    document.getElementById("message").textContent = "Erreur de copie. Voici la commande : " + command;
+    alert("Erreur de copie. Voici la commande :\n\n" + command);
+  });
+}
+
+// --- GESTION DES AVIS ET NOTATION ---
+let selectedRating = 0;
+const stars = document.querySelectorAll('#star-rating span');
+
+stars.forEach(star => {
+  star.addEventListener('click', () => {
+    selectedRating = parseInt(star.getAttribute('data-value'));
+    updateStars(selectedRating);
+  });
+  
+  star.addEventListener('mouseenter', () => {
+    updateStars(parseInt(star.getAttribute('data-value')));
+  });
+});
+
+document.getElementById('star-rating').addEventListener('mouseleave', () => {
+  updateStars(selectedRating);
+});
+
+function updateStars(rating) {
+  stars.forEach(star => {
+    const val = parseInt(star.getAttribute('data-value'));
+    if (val <= rating) {
+      star.classList.add('active');
+    } else {
+      star.classList.remove('active');
+    }
+  });
+}
+
+// Charger les avis sauvegardés au démarrage
+document.addEventListener('DOMContentLoaded', () => {
+  renderReviews();
+});
+
+function submitReview() {
+  const nameInput = document.getElementById('review-name');
+  const textInput = document.getElementById('review-text');
+  
+  const name = nameInput.value.trim() || "Anonyme";
+  const text = textInput.value.trim();
+  
+  if (!text) {
+    alert("Écris un commentaire avant de publier.");
+    return;
+  }
+  if (selectedRating === 0) {
+    alert("Sélectionne une note en étoiles.");
+    return;
+  }
+  
+  const newReview = {
+    author: name.startsWith('u/') ? name : 'u/' + name,
+    rating: selectedRating,
+    body: text,
+    date: new Date().toLocaleDateString('fr-FR')
+  };
+  
+  let reviews = JSON.parse(localStorage.getItem('nexusReviews')) || [];
+  reviews.push(newReview);
+  localStorage.setItem('nexusReviews', JSON.stringify(reviews));
+  
+  // Reset form
+  nameInput.value = '';
+  textInput.value = '';
+  selectedRating = 0;
+  updateStars(0);
+  
+  renderReviews();
+}
+
+function renderReviews() {
+  const list = document.getElementById('comments-list');
+  let reviews = JSON.parse(localStorage.getItem('nexusReviews')) || [];
+  
+  list.innerHTML = '';
+  
+  if (reviews.length === 0) {
+    list.innerHTML = '<p style="color:#777;text-align:center;margin-top:20px;">Aucun avis pour le moment. Sois le premier !</p>';
+    return;
+  }
+  
+  // Afficher du plus récent au plus ancien
+  reviews.slice().reverse().forEach(review => {
+    const starDisplay = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+    
+    const comment = document.createElement('div');
+    comment.className = 'comment';
+    comment.innerHTML = `
+      <div class="author">${review.author} <span style="font-weight:normal;color:#666;font-size:12px;margin-left:10px;">${review.date}</span></div>
+      <div class="comment-stars">${starDisplay}</div>
+      <div class="body">${review.body.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>
+    `;
+    list.appendChild(comment);
   });
 }
 </script>
