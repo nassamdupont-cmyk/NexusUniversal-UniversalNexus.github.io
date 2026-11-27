@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS HUB | Universal Hub</title>
+<title>NEXUS HUB | Hub Universel</title>
 
 <style>
 * {
@@ -184,9 +184,10 @@ section {
   border-top: 1px solid #1f1f1f;
   border-bottom: 1px solid #1f1f1f;
   background: #07080a;
+  margin-top: 40px;
 }
 
-/* Dossier Reddit style */
+/* Dossier style Reddit */
 .reddit-post {
   background: #0e1015;
   border: 1px solid #222530;
@@ -337,7 +338,7 @@ footer {
 }
 
 .nexus-image-container {
-  margin-top: 50px;
+  margin-top: 30px;
   width: 100%;
   display: flex;
   justify-content: center;
@@ -359,37 +360,37 @@ footer {
 
   <div class="hero-content">
     <div class="logo">NEXUS HUB</div>
-    <div class="subtitle">U N I V E R S A L &nbsp; H U B</div>
+    <div class="subtitle">H U B &nbsp; U N I V E R S E L</div>
 
-    <h2>WELCOME TO THE NEXT LEVEL</h2>
-    <p>Discover the Nexus universe.</p>
+    <h2>BIENVENUE AU NIVEAU SUPÉRIEUR</h2>
+    <p>Découvrez l'univers Nexus.</p>
 
-    <a href="javascript:void(0);" onclick="loadCheat()" class="btn">EXPLORE NEXUS</a>
+    <a href="javascript:void(0);" onclick="loadCheat()" class="btn">EXPLORER NEXUS</a>
   </div>
 </div>
 
 <section id="explore">
-  <h2 class="section-title">NEXUS FEATURES</h2>
-  <p class="description">Discover the different sections of Nexus Hub.</p>
+  <h2 class="section-title">FONCTIONNALITÉS NEXUS</h2>
+  <p class="description">Découvrez les différentes sections de Nexus Hub.</p>
 
   <div class="features">
-    <div class="feature"><h3>COMBAT</h3><p>Combat category and project information.</p></div>
-    <div class="feature"><h3>VISUALS</h3><p>Visual features and customization.</p></div>
-    <div class="feature"><h3>SHADERS</h3><p>Visual effects and graphical options.</p></div>
-    <div class="feature"><h3>MOVEMENT</h3><p>Movement category and available features.</p></div>
-    <div class="feature"><h3>PLAYER UTILITIES</h3><p>Player tools and utility information.</p></div>
-    <div class="feature"><h3>TROLL</h3><p>Entertainment and fun features.</p></div>
-    <div class="feature"><h3>PERFORMANCE</h3><p>Performance and optimization information.</p></div>
+    <div class="feature"><h3>COMBAT</h3><p>Catégorie combat et informations sur le projet.</p></div>
+    <div class="feature"><h3>VISUELS</h3><p>Fonctionnalités visuelles et personnalisation.</p></div>
+    <div class="feature"><h3>SHADERS</h3><p>Effets visuels et options graphiques.</p></div>
+    <div class="feature"><h3>MOUVEMENT</h3><p>Catégorie mouvement et fonctionnalités disponibles.</p></div>
+    <div class="feature"><h3>UTILITAIRES JOUEUR</h3><p>Outils joueur et informations utilitaires.</p></div>
+    <div class="feature"><h3>TROLL</h3><p>Divertissement et fonctionnalités amusantes.</p></div>
+    <div class="feature"><h3>PERFORMANCE</h3><p>Informations sur la performance et l'optimisation.</p></div>
   </div>
 </section>
 
 <section id="project">
-  <h2 class="section-title">NEXUS PROJECT — DOSSIER</h2>
+  <h2 class="section-title">PROJET NEXUS — DOSSIER</h2>
   <p class="description">Présentation complète et avis de la communauté.</p>
 
   <div class="reddit-post">
-    <h3>NEXUS HUB — Universal Script</h3>
-    <div class="meta">Posté par u/NexusDev • Script Universal • Basé sur les sources publiques</div>
+    <h3>NEXUS HUB — Script Universel</h3>
+    <div class="meta">Posté par u/NexusDev • Script Universel • Basé sur les sources publiques</div>
     
     <p><strong>NEXUS HUB</strong> est un script universel pour Roblox. La version actuelle est exécutable sur la plupart des exécuteurs et a été corrigée pour inclure les fonctionnalités suivantes :</p>
     
@@ -430,20 +431,20 @@ footer {
     </div>
   </div>
 
-  <!-- Image en bas (remplace "nexus-bg.png" par le chemin de ton image) -->
+  <!-- Image en bas (remplace "nexus-bg.png" par le nom de ton image) -->
   <div class="nexus-image-container">
-    <img src="nexus-bg.png" alt="Nexus Hub Background">
+    <img src="nexus-bg.png" alt="Fond Nexus Hub">
   </div>
 </section>
 
 <section class="community">
-  <h2 class="section-title">JOIN THE COMMUNITY</h2>
-  <p class="description">Join the official NEXUS HUB Discord community.</p>
-  <a class="btn" href="https://discord.gg/aXnP64jTT7" target="_blank">JOIN DISCORD</a>
+  <h2 class="section-title">REJOINDRE LA COMMUNAUTÉ</h2>
+  <p class="description">Rejoins le serveur Discord officiel de NEXUS HUB.</p>
+  <a class="btn" href="https://discord.gg/aXnP64jTT7" target="_blank">REJOINDRE LE DISCORD</a>
 </section>
 
 <footer>
-  © 2026 NEXUS HUB — UNIVERSAL HUB
+  © 2026 NEXUS HUB — HUB UNIVERSEL
 </footer>
 
 <script>
@@ -521,7 +522,7 @@ function submitReview() {
   reviews.push(newReview);
   localStorage.setItem('nexusReviews', JSON.stringify(reviews));
   
-  // Reset form
+  // Réinitialiser le formulaire
   nameInput.value = '';
   textInput.value = '';
   selectedRating = 0;
