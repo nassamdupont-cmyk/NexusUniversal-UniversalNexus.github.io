@@ -3,73 +3,298 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEXUS HUB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS HUB | Universal Hub</title>
+
 <style>
-* { box-sizing: border-box; }
-body {
+* {
   margin: 0;
-  background: #050505;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #050507;
   color: white;
   font-family: Arial, sans-serif;
-  text-align: center;
+  overflow-x: hidden;
 }
-header {
-  padding: 25px;
-  border-bottom: 1px solid #333;
-  letter-spacing: 6px;
-  color: #ddd;
-}
-main {
-  min-height: 75vh;
+
+.hero {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
   padding: 30px 20px;
-  background: radial-gradient(ellipse, #333, #111 45%, #050505 80%);
 }
-h1 {
-  font-size: clamp(45px, 10vw, 95px);
-  letter-spacing: 10px;
-  color: #eee;
-  text-shadow: 0 0 25px #aaa;
+
+.waves {
+  position: absolute;
+  inset: -50%;
+  background:
+    radial-gradient(ellipse at 30% 30%, #bfc5d8 0%, transparent 25%),
+    radial-gradient(ellipse at 70% 60%, #414653 0%, transparent 30%),
+    radial-gradient(ellipse at 50% 50%, #171a22 0%, transparent 45%),
+    linear-gradient(135deg, #000, #171820, #000);
+  filter: contrast(1.5);
+  animation: liquid 12s ease-in-out infinite alternate;
+  z-index: 0;
 }
-p {
-  color: #999;
-  line-height: 1.8;
+
+.waves::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    125deg,
+    transparent 0px,
+    transparent 80px,
+    rgba(255,255,255,.07) 82px,
+    transparent 85px
+  );
+  animation: shine 8s linear infinite;
 }
-a {
+
+@keyframes liquid {
+  0% { transform: rotate(0deg) scale(1); }
+  100% { transform: rotate(12deg) scale(1.2); }
+}
+
+@keyframes shine {
+  from { transform: translateX(-100px); }
+  to { transform: translateX(100px); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.logo {
+  font-size: clamp(45px, 9vw, 85px);
+  font-weight: 900;
+  letter-spacing: 8px;
+  background: linear-gradient(white, #777, white);
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 35px #ffffff35;
+}
+
+.subtitle {
+  letter-spacing: 8px;
+  color: #aaa;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+.hero h2 {
+  margin-top: 55px;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+.hero p {
+  color: #aaa;
+  margin-top: 18px;
+}
+
+.btn {
   display: inline-block;
-  margin-top: 25px;
-  padding: 16px 35px;
+  padding: 17px 35px;
+  margin-top: 35px;
   border: 1px solid #aaa;
-  color: white;
+  border-radius: 12px;
+  background: #d3d5da;
+  color: black;
+  font-weight: bold;
   text-decoration: none;
-  letter-spacing: 3px;
+  cursor: pointer;
   transition: .3s;
 }
-a:hover {
+
+.btn:hover {
   background: white;
-  color: black;
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px #ffffff55;
 }
+
+section {
+  padding: 90px 20px;
+  text-align: center;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.section-title {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.description {
+  color: #999;
+  margin-bottom: 40px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.feature {
+  background: linear-gradient(145deg, #191a20, #09090b);
+  border: 1px solid #34343b;
+  border-radius: 15px;
+  padding: 30px 20px;
+  transition: .3s;
+}
+
+.feature:hover {
+  transform: translateY(-7px);
+  border-color: #aaa;
+  box-shadow: 0 5px 25px #ffffff12;
+}
+
+.feature h3 {
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.feature p {
+  color: #999;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.community {
+  border-top: 1px solid #292929;
+  border-bottom: 1px solid #292929;
+}
+
 footer {
-  padding: 25px;
+  padding: 30px;
+  text-align: center;
   color: #666;
-  border-top: 1px solid #333;
+  font-size: 13px;
 }
+
 </style>
 </head>
+
 <body>
-<header>NEXUS HUB</header>
-<main>
-  <p>WELCOME TO THE FUTURE</p>
-  <h1>NEXUS HUB</h1>
-  <p>UNIVERSAL HUB</p>
-  <p>Discover our project and join our community.</p>
-  <a href="https://discord.gg/aXnP64jTT7"
-     target="_blank">JOIN DISCORD</a>
-</main>
-<footer>© 2026 NEXUS HUB</footer>
+
+<div class="hero">
+  <div class="waves"></div>
+
+  <div class="hero-content">
+    <div class="logo">NEXUS HUB</div>
+    <div class="subtitle">U N I V E R S A L &nbsp; H U B</div>
+
+    <h2>WELCOME TO THE NEXT LEVEL</h2>
+    <p>Discover the Nexus universe.</p>
+
+    <a href="#explore" class="btn">EXPLORE NEXUS</a>
+  </div>
+</div>
+
+<section id="explore">
+
+  <h2 class="section-title">NEXUS FEATURES</h2>
+  <p class="description">
+    Discover the different sections of Nexus Hub.
+  </p>
+
+  <div class="features">
+
+    <div class="feature">
+      <h3>COMBAT</h3>
+      <p>Combat category and project information.</p>
+    </div>
+
+    <div class="feature">
+      <h3>VISUALS</h3>
+      <p>Visual features and customization.</p>
+    </div>
+
+    <div class="feature">
+      <h3>SHADERS</h3>
+      <p>Visual effects and graphical options.</p>
+    </div>
+
+    <div class="feature">
+      <h3>MOVEMENT</h3>
+      <p>Movement category and available features.</p>
+    </div>
+
+    <div class="feature">
+      <h3>PLAYER UTILITIES</h3>
+      <p>Player tools and utility information.</p>
+    </div>
+
+    <div class="feature">
+      <h3>TROLL</h3>
+      <p>Entertainment and fun features.</p>
+    </div>
+
+    <div class="feature">
+      <h3>PERFORMANCE</h3>
+      <p>Performance and optimization information.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="community">
+
+  <h2 class="section-title">JOIN THE COMMUNITY</h2>
+
+  <p class="description">
+    Join the official NEXUS HUB Discord community.
+  </p>
+
+  <a
+    class="btn"
+    href="https://discord.gg/aXnP64jTT7"
+    target="_blank">
+    JOIN DISCORD
+  </a>
+
+</section>
+
+<section>
+  <h2 class="section-title">NEXUS PROJECT</h2>
+  <p class="description">
+    Welcome to the official Nexus Hub project page.
+  </p>
+
+  <button class="btn" onclick="copyProject()">
+    COPY PROJECT LINK
+  </button>
+
+  <p id="message" style="margin-top:20px;color:#aaa"></p>
+</section>
+
+<footer>
+  © 2026 NEXUS HUB — UNIVERSAL HUB
+</footer>
+
+<script>
+function copyProject() {
+  const link = window.location.href;
+
+  navigator.clipboard.writeText(link).then(() => {
+    document.getElementById("message").textContent =
+      "Project link copied!";
+  }).catch(() => {
+    document.getElementById("message").textContent =
+      "Copy unavailable. Copy the website address manually.";
+  });
+}
+</script>
+
 </body>
 </html>
