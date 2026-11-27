@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NEXUS HUB | Universal Hub</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    border-bottom: 1px solid #252525;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    color: #ddd;
+}
+
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: white;
+}
+
+.hero {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    background:
+      radial-gradient(ellipse at center,
+      #292929 0%, #111 35%, #050505 75%);
+}
+
+.tag {
+    color: #999;
+    letter-spacing: 7px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(45px, 9vw, 100px);
+    letter-spacing: 12px;
+    color: #e5e5e5;
+    text-shadow: 0 0 30px #777;
+}
+
+.subtitle {
+    color: #999;
+    letter-spacing: 5px;
+    margin-top: 15px;
+}
+
+.description {
+    color: #888;
+    max-width: 550px;
+    line-height: 1.8;
+    margin: 35px 0;
+}
+
+.button {
+    display: inline-block;
+    padding: 15px 35px;
+    border: 1px solid #aaa;
+    color: white;
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: white;
+    color: black;
+    box-shadow: 0 0 25px #888;
+}
+
+section {
+    padding: 65px 20px;
+    text-align: center;
+}
+
+h2 {
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.card {
+    max-width: 600px;
+    margin: auto;
+    padding: 35px;
+    background: #101010;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    color: #999;
+    line-height: 1.8;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    border-top: 1px solid #222;
+    color: #555;
+    font-size: 12px;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    h1 {
+        letter-spacing: 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NEXUS HUB</div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#community">DISCORD</a>
+    </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+
+    <div class="tag">WELCOME TO THE FUTURE</div>
+
+    <h1>NEXUS HUB</h1>
+
+    <div class="subtitle">UNIVERSAL HUB</div>
+
+    <p class="description">
+        Welcome to Nexus Hub.
+        Discover our project, explore our universe
+        and join our growing community.
+    </p>
+
+    <a class="button"
+       href="https://discord.gg/aXnP64jTT7"
+       target="_blank">
+       JOIN OUR DISCORD
+    </a>
+
+</section>
+
+<section id="about">
+    <h2>ABOUT NEXUS</h2>
+
+    <div class="card">
+        NEXUS HUB is a community project
+        developed by NexusCompagnie.
+
+        <br><br>
+
+        Discover our universe and stay updated
+        with the latest project announcements.
+    </div>
+</section>
+
+<section id="community">
+    <h2>OUR COMMUNITY</h2>
+
+    <p style="color:#888; margin-bottom:25px;">
+        Join the official Nexus community.
+    </p>
+
+    <a class="button"
+       href="https://discord.gg/aXnP64jTT7"
+       target="_blank">
+       JOIN DISCORD
+    </a>
+</section>
+</main>
+
+<footer>
+    © 2026 NEXUS HUB — ALL RIGHTS RESERVED
+</footer>
+
+</body>
+</html>
