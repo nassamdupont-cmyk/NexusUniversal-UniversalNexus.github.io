@@ -1,221 +1,562 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>NEXUS HUB | Universal Hub</title>
+<title>NEXUS HUB | Hub Universel</title>
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    background: #050505;
-    color: white;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-}
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 25px 8%;
-    border-bottom: 1px solid #252525;
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-    letter-spacing: 5px;
-    color: #ddd;
-}
-
-nav a {
-    color: #aaa;
-    text-decoration: none;
-    margin-left: 25px;
-    font-size: 13px;
-}
-
-nav a:hover {
-    color: white;
+  background: #050507;
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
 }
 
 .hero {
-    min-height: 75vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 40px 20px;
-    background:
-      radial-gradient(ellipse at center,
-      #292929 0%, #111 35%, #050505 75%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 30px 20px;
 }
 
-.tag {
-    color: #999;
-    letter-spacing: 7px;
-    font-size: 12px;
-    margin-bottom: 25px;
+.waves {
+  position: absolute;
+  inset: -50%;
+  background:
+    radial-gradient(ellipse at 30% 30%, #4a5163 0%, transparent 25%),
+    radial-gradient(ellipse at 70% 60%, #1f232d 0%, transparent 30%),
+    radial-gradient(ellipse at 50% 50%, #0a0c10 0%, transparent 45%),
+    linear-gradient(135deg, #000, #0a0b0f, #000);
+  filter: contrast(1.5);
+  animation: liquid 12s ease-in-out infinite alternate;
+  z-index: 0;
 }
 
-h1 {
-    font-size: clamp(45px, 9vw, 100px);
-    letter-spacing: 12px;
-    color: #e5e5e5;
-    text-shadow: 0 0 30px #777;
+.waves::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    125deg,
+    transparent 0px,
+    transparent 80px,
+    rgba(255,255,255,.03) 82px,
+    transparent 85px
+  );
+  animation: shine 8s linear infinite;
+}
+
+@keyframes liquid {
+  0% { transform: rotate(0deg) scale(1); }
+  100% { transform: rotate(12deg) scale(1.2); }
+}
+
+@keyframes shine {
+  from { transform: translateX(-100px); }
+  to { transform: translateX(100px); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.logo {
+  font-size: clamp(45px, 10vw, 100px);
+  font-weight: 900;
+  letter-spacing: 10px;
+  background: linear-gradient(180deg, #ffffff, #888888, #ffffff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 40px rgba(255,255,255,0.15);
+  filter: drop-shadow(0px 0px 15px rgba(255,255,255,0.2));
 }
 
 .subtitle {
-    color: #999;
-    letter-spacing: 5px;
-    margin-top: 15px;
+  letter-spacing: 12px;
+  color: #aaa;
+  margin-top: 15px;
+  font-size: 14px;
+  font-weight: 300;
 }
 
-.description {
-    color: #888;
-    max-width: 550px;
-    line-height: 1.8;
-    margin: 35px 0;
+.hero h2 {
+  margin-top: 55px;
+  font-size: 24px;
+  letter-spacing: 3px;
+  font-weight: 600;
 }
 
-.button {
-    display: inline-block;
-    padding: 15px 35px;
-    border: 1px solid #aaa;
-    color: white;
-    text-decoration: none;
-    letter-spacing: 2px;
-    transition: 0.3s;
+.hero p {
+  color: #aaa;
+  margin-top: 18px;
+  font-size: 16px;
 }
 
-.button:hover {
-    background: white;
-    color: black;
-    box-shadow: 0 0 25px #888;
+.btn {
+  display: inline-block;
+  padding: 17px 35px;
+  margin-top: 35px;
+  border: 1px solid #aaa;
+  border-radius: 12px;
+  background: #d3d5da;
+  color: black;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all .3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn:hover {
+  background: white;
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px rgba(255,255,255,0.4);
 }
 
 section {
-    padding: 65px 20px;
-    text-align: center;
+  padding: 90px 20px;
+  text-align: center;
+  max-width: 1100px;
+  margin: auto;
 }
 
-h2 {
-    letter-spacing: 5px;
-    margin-bottom: 25px;
+.section-title {
+  font-size: 35px;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
 }
 
-.card {
-    max-width: 600px;
-    margin: auto;
-    padding: 35px;
-    background: #101010;
-    border: 1px solid #292929;
-    border-radius: 12px;
-    color: #999;
-    line-height: 1.8;
+.description {
+  color: #999;
+  margin-bottom: 40px;
+  font-size: 16px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.feature {
+  background: linear-gradient(145deg, #13151a, #08090c);
+  border: 1px solid #2a2c35;
+  border-radius: 15px;
+  padding: 30px 20px;
+  transition: all .3s ease;
+}
+
+.feature:hover {
+  transform: translateY(-7px);
+  border-color: #aaa;
+  box-shadow: 0 5px 25px rgba(255,255,255,0.08);
+}
+
+.feature h3 {
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+  color: #e0e0e0;
+}
+
+.feature p {
+  color: #888;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.community {
+  border-top: 1px solid #1f1f1f;
+  border-bottom: 1px solid #1f1f1f;
+  background: #07080a;
+  margin-top: 40px;
+}
+
+/* Dossier style Reddit */
+.reddit-post {
+  background: #0e1015;
+  border: 1px solid #222530;
+  border-radius: 15px;
+  padding: 30px;
+  text-align: left;
+  margin-top: 30px;
+}
+
+.reddit-post h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.reddit-post .meta {
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #222530;
+  padding-bottom: 15px;
+}
+
+.reddit-post p {
+  color: #bbb;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.reddit-post ul {
+  color: #bbb;
+  margin-left: 20px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+/* Système de notation et commentaires */
+.review-section {
+  background: #0e1015;
+  border: 1px solid #222530;
+  border-radius: 15px;
+  padding: 30px;
+  text-align: left;
+  margin-top: 30px;
+}
+
+.review-section h3 {
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+.stars {
+  font-size: 30px;
+  cursor: pointer;
+  color: #444;
+  user-select: none;
+}
+
+.stars span {
+  transition: color 0.2s;
+}
+
+.stars span.active,
+.stars span:hover,
+.stars span:hover ~ span {
+  color: #ffb400;
+}
+
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.review-form input,
+.review-form textarea {
+  background: #050507;
+  border: 1px solid #333;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.review-form input:focus,
+.review-form textarea:focus {
+  outline: none;
+  border-color: #aaa;
+}
+
+.review-form button {
+  align-self: flex-start;
+  padding: 12px 25px;
+  background: #d3d5da;
+  color: black;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.review-form button:hover {
+  background: white;
+}
+
+.comments-list {
+  margin-top: 30px;
+  border-top: 1px solid #222530;
+  padding-top: 20px;
+}
+
+.comment {
+  background: #13151a;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  border-left: 3px solid #555;
+}
+
+.comment .author {
+  font-weight: bold;
+  color: #fff;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.comment .comment-stars {
+  color: #ffb400;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.comment .body {
+  color: #bbb;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 footer {
-    padding: 25px;
-    text-align: center;
-    border-top: 1px solid #222;
-    color: #555;
-    font-size: 12px;
+  padding: 30px;
+  text-align: center;
+  color: #666;
+  font-size: 13px;
+  border-top: 1px solid #111;
 }
 
-@media(max-width: 600px) {
-    header {
-        flex-direction: column;
-        gap: 20px;
-    }
+.nexus-image-container {
+  margin-top: 30px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
 
-    nav a {
-        margin: 0 8px;
-    }
-
-    h1 {
-        letter-spacing: 5px;
-    }
+.nexus-image-container img {
+  max-width: 90%;
+  border-radius: 15px;
+  border: 1px solid #222;
+  box-shadow: 0 0 30px rgba(255,255,255,0.05);
 }
 </style>
 </head>
 
 <body>
 
-<header>
+<div class="hero">
+  <div class="waves"></div>
+
+  <div class="hero-content">
     <div class="logo">NEXUS HUB</div>
+    <div class="subtitle">H U B &nbsp; U N I V E R S E L</div>
 
-    <nav>
-        <a href="#home">HOME</a>
-        <a href="#about">ABOUT</a>
-        <a href="#community">DISCORD</a>
-    </nav>
-</header>
+    <h2>BIENVENUE AU NIVEAU SUPÉRIEUR</h2>
+    <p>Découvrez l'univers Nexus.</p>
 
-<main>
-<section class="hero" id="home">
+    <a href="javascript:void(0);" onclick="loadCheat()" class="btn">EXPLORER NEXUS</a>
+  </div>
+</div>
 
-    <div class="tag">WELCOME TO THE FUTURE</div>
+<section id="explore">
+  <h2 class="section-title">FONCTIONNALITÉS NEXUS</h2>
+  <p class="description">Découvrez les différentes sections de Nexus Hub.</p>
 
-    <h1>NEXUS HUB</h1>
-
-    <div class="subtitle">UNIVERSAL HUB</div>
-
-    <p class="description">
-        Welcome to Nexus Hub.
-        Discover our project, explore our universe
-        and join our growing community.
-    </p>
-
-    <a class="button"
-       href="https://discord.gg/aXnP64jTT7"
-       target="_blank">
-       JOIN OUR DISCORD
-    </a>
-
+  <div class="features">
+    <div class="feature"><h3>COMBAT</h3><p>Catégorie combat et informations sur le projet.</p></div>
+    <div class="feature"><h3>VISUELS</h3><p>Fonctionnalités visuelles et personnalisation.</p></div>
+    <div class="feature"><h3>SHADERS</h3><p>Effets visuels et options graphiques.</p></div>
+    <div class="feature"><h3>MOUVEMENT</h3><p>Catégorie mouvement et fonctionnalités disponibles.</p></div>
+    <div class="feature"><h3>UTILITAIRES JOUEUR</h3><p>Outils joueur et informations utilitaires.</p></div>
+    <div class="feature"><h3>TROLL</h3><p>Divertissement et fonctionnalités amusantes.</p></div>
+    <div class="feature"><h3>PERFORMANCE</h3><p>Informations sur la performance et l'optimisation.</p></div>
+  </div>
 </section>
 
-<section id="about">
-    <h2>ABOUT NEXUS</h2>
+<section id="project">
+  <h2 class="section-title">PROJET NEXUS — DOSSIER</h2>
+  <p class="description">Présentation complète et avis de la communauté.</p>
 
-    <div class="card">
-        NEXUS HUB is a community project
-        developed by NexusCompagnie.
+  <div class="reddit-post">
+    <h3>NEXUS HUB — Script Universel</h3>
+    <div class="meta">Posté par u/NexusDev • Script Universel • Basé sur les sources publiques</div>
+    
+    <p><strong>NEXUS HUB</strong> est un script universel pour Roblox. La version actuelle est exécutable sur la plupart des exécuteurs et a été corrigée pour inclure les fonctionnalités suivantes :</p>
+    
+    <ul>
+      <li><strong>Fling Speed :</strong> Ajustement de la vitesse de projection des personnages.</li>
+      <li><strong>Touch Filling :</strong> Remplissage / interaction tactile améliorée.</li>
+      <li><strong>Xray :</strong> Vision à travers les murs et les objets.</li>
+    </ul>
 
-        <br><br>
+    <p><strong>Note :</strong> Le lien Pastebin original (`cewye23F`) semble inactif. Si tu as une version mise à jour, remplace l'URL ci-dessous.</p>
 
-        Discover our universe and stay updated
-        with the latest project announcements.
+    <div style="background:#000; padding:15px; border-radius:8px; font-family:monospace; color:#0f0; margin-bottom:20px; border:1px solid #333; word-break: break-all;">
+      loadstring(game:HttpGet("https://pastebin.com/raw/cewye23F"))()
     </div>
+
+    <button class="btn" onclick="loadCheat()" style="margin-top:0;">COPIER LE SCRIPT</button>
+  </div>
+
+  <div class="review-section">
+    <h3>Laisser un avis</h3>
+    
+    <div class="stars" id="star-rating">
+      <span data-value="1">★</span>
+      <span data-value="2">★</span>
+      <span data-value="3">★</span>
+      <span data-value="4">★</span>
+      <span data-value="5">★</span>
+    </div>
+    
+    <div class="review-form">
+      <input type="text" id="review-name" placeholder="Ton pseudo (ex: u/NexusUser)">
+      <textarea id="review-text" rows="4" placeholder="Ton avis sur Nexus Hub..."></textarea>
+      <button onclick="submitReview()">Publier l'avis</button>
+    </div>
+
+    <div class="comments-list" id="comments-list">
+      <!-- Les avis s'afficheront ici -->
+    </div>
+  </div>
+
+  <!-- Image en bas (remplace "nexus-bg.png" par le nom de ton image) -->
+  <div class="nexus-image-container">
+    <img src="nexus-bg.png" alt="Fond Nexus Hub">
+  </div>
 </section>
 
-<section id="community">
-    <h2>OUR COMMUNITY</h2>
-
-    <p style="color:#888; margin-bottom:25px;">
-        Join the official Nexus community.
-    </p>
-
-    <a class="button"
-       href="https://discord.gg/aXnP64jTT7"
-       target="_blank">
-       JOIN DISCORD
-    </a>
+<section class="community">
+  <h2 class="section-title">REJOINDRE LA COMMUNAUTÉ</h2>
+  <p class="description">Rejoins le serveur Discord officiel de NEXUS HUB.</p>
+  <a class="btn" href="https://discord.gg/aXnP64jTT7" target="_blank">REJOINDRE LE DISCORD</a>
 </section>
-</main>
 
 <footer>
-    © 2026 NEXUS HUB — ALL RIGHTS RESERVED
+  © 2026 NEXUS HUB — HUB UNIVERSEL
 </footer>
+
+<script>
+// --- GESTION DU SCRIPT ---
+function loadCheat() {
+  const scriptUrl = "https://pastebin.com/raw/cewye23F";
+  const command = `loadstring(game:HttpGet("${scriptUrl}"))()`;
+  
+  navigator.clipboard.writeText(command).then(() => {
+    alert("Commande copiée ! Colle-la dans ton exécuteur.");
+  }).catch(() => {
+    alert("Erreur de copie. Voici la commande :\n\n" + command);
+  });
+}
+
+// --- GESTION DES AVIS ET NOTATION ---
+let selectedRating = 0;
+const stars = document.querySelectorAll('#star-rating span');
+
+stars.forEach(star => {
+  star.addEventListener('click', () => {
+    selectedRating = parseInt(star.getAttribute('data-value'));
+    updateStars(selectedRating);
+  });
+  
+  star.addEventListener('mouseenter', () => {
+    updateStars(parseInt(star.getAttribute('data-value')));
+  });
+});
+
+document.getElementById('star-rating').addEventListener('mouseleave', () => {
+  updateStars(selectedRating);
+});
+
+function updateStars(rating) {
+  stars.forEach(star => {
+    const val = parseInt(star.getAttribute('data-value'));
+    if (val <= rating) {
+      star.classList.add('active');
+    } else {
+      star.classList.remove('active');
+    }
+  });
+}
+
+// Charger les avis sauvegardés au démarrage
+document.addEventListener('DOMContentLoaded', () => {
+  renderReviews();
+});
+
+function submitReview() {
+  const nameInput = document.getElementById('review-name');
+  const textInput = document.getElementById('review-text');
+  
+  const name = nameInput.value.trim() || "Anonyme";
+  const text = textInput.value.trim();
+  
+  if (!text) {
+    alert("Écris un commentaire avant de publier.");
+    return;
+  }
+  if (selectedRating === 0) {
+    alert("Sélectionne une note en étoiles.");
+    return;
+  }
+  
+  const newReview = {
+    author: name.startsWith('u/') ? name : 'u/' + name,
+    rating: selectedRating,
+    body: text,
+    date: new Date().toLocaleDateString('fr-FR')
+  };
+  
+  let reviews = JSON.parse(localStorage.getItem('nexusReviews')) || [];
+  reviews.push(newReview);
+  localStorage.setItem('nexusReviews', JSON.stringify(reviews));
+  
+  // Réinitialiser le formulaire
+  nameInput.value = '';
+  textInput.value = '';
+  selectedRating = 0;
+  updateStars(0);
+  
+  renderReviews();
+}
+
+function renderReviews() {
+  const list = document.getElementById('comments-list');
+  let reviews = JSON.parse(localStorage.getItem('nexusReviews')) || [];
+  
+  list.innerHTML = '';
+  
+  if (reviews.length === 0) {
+    list.innerHTML = '<p style="color:#777;text-align:center;margin-top:20px;">Aucun avis pour le moment. Sois le premier !</p>';
+    return;
+  }
+  
+  // Afficher du plus récent au plus ancien
+  reviews.slice().reverse().forEach(review => {
+    const starDisplay = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+    
+    const comment = document.createElement('div');
+    comment.className = 'comment';
+    comment.innerHTML = `
+      <div class="author">${review.author} <span style="font-weight:normal;color:#666;font-size:12px;margin-left:10px;">${review.date}</span></div>
+      <div class="comment-stars">${starDisplay}</div>
+      <div class="body">${review.body.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>
+    `;
+    list.appendChild(comment);
+  });
+}
+</script>
 
 </body>
 </html>
